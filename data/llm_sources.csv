@@ -1,0 +1,3 @@
+filename,url,bytes,sha256
+results_raw_gemini.jsonl,https://raw.githubusercontent.com/DataPhish/PhishFuzzer/main/Classification/Results/results_raw_gemini.jsonl,14198633,95c402599d18f3d5b7e05a83504649cfad525430d974b5db6acddf743b1e2082
+results_raw_qwen.jsonl,https://raw.githubusercontent.com/DataPhish/PhishFuzzer/main/Classification/Results/results_raw_qwen.jsonl,14052021,e9e1d00a4ecabdd9b0a5e05bb0b37c6c7199a412723993370329b4db0ad9d291

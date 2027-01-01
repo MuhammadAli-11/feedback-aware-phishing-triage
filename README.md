@@ -1,0 +1,71 @@
+# When do early reviews improve phishing triage?
+
+**Cybersecurity research · Analyst feedback · Work in progress**
+
+A security team has 500 review slots. If it uses the first ten on messages flagged by both detectors, when should those labels change the other 490 decisions?
+
+This project connects a finite-population decision problem to an offline replay of released detector predictions. The analysis asks what can be achieved with known margins and what happens when only historical estimates are available.
+
+## Findings so far
+
+![Worst-case expected loss under five feedback schedules](evidence/overview.png)
+
+* In one constructed example, **two accurate reports have zero minimax value** even though the better group can change. The third report helps. The [mathematical notes](THEORY.md) give the conditions, including delayed and noisy labels.
+* In a larger controlled example, the worst expected shortfall is **14.90** positives with a fixed allocation, **2.40** if the initial batch size can be randomized, and **2.29** with sequential decisions capped at ten observations. All use 500 slots. The sequential rule needs faster feedback.
+* In the released phishing benchmark, the historical update changed the remaining allocation in **under 1%** of audits in all four conditions. Average yield declined slightly in each condition. A separate transfer case shows how stale rates in an unreviewed group can hurt even when actions change often.
+
+See [preliminary results and caveats](RESULTS.md), [experiment design](PROTOCOL.md), [data sources](SOURCES.md) and [theory](THEORY.md). The larger drift and bootstrap runs are pending. This is a research prototype with no live email access.
+
+## Run the checks
+
+Use Python 3.13 in a clean environment. All experiments use CPU. The synthetic stages require no downloads after installation.
+
+~~~bash
+python -m pip install -r requirements.txt
+python test_study.py
+python run.py --stage synthetic --out runs/check
+~~~
+
+The synthetic profile checks the moment criterion, randomized audit size, sequential stopping and repeated-queue simulator. Tests requiring unavailable optional data are skipped explicitly. To reproduce the controlled results alone, use an individual stage such as moment, lottery, stopping or streams. Use a new output directory for each command.
+
+## Rebuild the optional empirical inputs
+
+The public code release omits individual-level arrays, message bodies and draft manuscripts. To reproduce the empirical stages, use the [companion fixed-quota study](https://github.com/MuhammadAli-11/phishing-detector-fusion) and the pinned sources in [the attribution notes](SOURCES.md). First rebuild the companion study from its source files. From this directory run the following, adjusting the two paths to that local checkout.
+
+~~~bash
+python make_counts.py ../phishing-detector-fusion/data
+python prepare.py ../phishing-detector-fusion/results data
+python run.py --profile smoke --out runs/smoke
+python run.py --profile full --out runs/full
+~~~
+
+The local research kit already includes numeric inputs. In that kit start directly with the smoke command. To continue after interruption, rerun the same command with the additional flag --resume. The driver verifies configuration, source hashes and completed outputs before skipping a finished stage.
+
+## What the code does
+
+| Module | Purpose |
+|---|---|
+| moment.py | Compare the factorial-moment test with direct sampling calculations and full-state optimization |
+| four.py | Compare an exact endpoint test to two separate four-cell programs |
+| lottery.py and stopping.py | Optimize an initial batch size distribution and sequential stopping under matched label caps |
+| core.py and replay.py | Decompose the effect of early labels and resample entire message families |
+| scores.py | Check classifier transfer, continuous scores, variable budgets and a fresh local cohort |
+| streams.py | Compare 11 policies across five drift schedules, two delays and two error rates |
+
+The output folders include CSVs and per-stage checksums. Each main study uses seed 2027. The same parent families, underlying scores and historical data can appear across comparisons. See the protocol for the uncertainty units and interpretation.
+
+## Independent replication
+
+Supply a local CSV with the header below, one model pair per file. Use opaque item and family identifiers, two scores between zero and one, and binary outcomes. Each item is unique. A family has a consistent outcome and stays entirely in one partition. Supply at least 20 items and two groups per partition. These are software checks, not sample-size recommendations.
+
+~~~text
+part,item_id,group_id,y,score_a,score_b
+~~~
+
+Use cal for the historical partition and test for the later cohort. Freeze the models before evaluation and exclude training families. No message text is needed.
+
+~~~bash
+python run.py --stage scores --fresh local.csv --profile full --out runs/new_cohort
+~~~
+
+Research in progress by Syed Muhammad Ali Shah. AI tools assisted with literature screening, mathematical development, implementation, checks and analysis. The arguments and interpretation remain subject to independent author review. No acceptance or deployment is claimed.

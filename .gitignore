@@ -1,0 +1,9 @@
+*.npz
+*.jsonl
+.env*
+__pycache__/
+runs/
+.venv/
+*.csv
+!evidence/*.csv
+!data/*sources.csv

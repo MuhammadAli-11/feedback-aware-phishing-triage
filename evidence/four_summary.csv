@@ -1,0 +1,4 @@
+source,seed,total,skipped_affine,zero_compatible,positive_resolved,unresolved,max_lp_gap
+control,2027,5,2,1,1,1,9.600051873240312e-14
+random,2027,500,62,56,382,0,4.614027204752347e-08
+measured,2027,48,0,10,38,0,6.141663106973283e-07
