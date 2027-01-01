@@ -14,7 +14,13 @@ This project connects a finite-population decision problem to an offline replay 
 * In a larger controlled example, the worst expected shortfall is **14.90** positives with a fixed allocation, **2.40** if the initial batch size can be randomized, and **2.29** with sequential decisions capped at ten observations. All use 500 slots. The sequential rule needs faster feedback.
 * In the released phishing benchmark, the historical update changed the remaining allocation in **under 1%** of audits in all four conditions. Average yield declined slightly in each condition. A separate transfer case shows how stale rates in an unreviewed group can hurt even when actions change often.
 
-See [preliminary results and caveats](RESULTS.md), [experiment design](PROTOCOL.md), [data sources](SOURCES.md) and [theory](THEORY.md). The larger drift and bootstrap runs are pending. This is a research prototype with no live email access.
+See [preliminary results and caveats](RESULTS.md), [experiment design](PROTOCOL.md), [data sources](SOURCES.md) and [theory](THEORY.md). All seven experiment stages and two GPU verification runs are complete. The evidence is exploratory. This is a research prototype with no live email access.
+
+## Repeated-queue experiment
+
+![Change in expected positives by drift, feedback delay and error](evidence/drift.png)
+
+Across 512 simulated trajectories per setting, the discounted policy recovered 31.71 more positives per queue after an abrupt rise in the quality of double flags. In stable queues the same policy cost 1.62 positives. Only 0.72 of the 31.71 gain is the measured effect of seeing the **current** ten reports with history held fixed. These are synthetic outcomes. The released prediction replay still shows small losses.
 
 ## Run the checks
 
@@ -53,6 +59,19 @@ The local research kit already includes numeric inputs. In that kit start direct
 | streams.py | Compare 11 policies across five drift schedules, two delays and two error rates |
 
 The output folders include CSVs and per-stage checksums. Each main study uses seed 2027. The same parent families, underlying scores and historical data can appear across comparisons. See the protocol for the uncertainty units and interpretation.
+
+## GPU verification
+
+The optional independent verification uses a Modal T4 with PyTorch. Run it only with your own authenticated Modal session. The two seeds repeat the same policy checks and resample the same simulated trajectories. They do not double the number of independent queues. Only synthetic policy tables and simulation totals are passed to the worker. For a small local check with PyTorch installed use the --cpu-test option.
+
+~~~bash
+python -m pip install modal==1.5.4
+python gpu/replicate.py runs/full gpu-check-a --seed 202703
+python gpu/replicate.py runs/full gpu-check-b --seed 202704
+python gpu/audit.py runs/full gpu-check-b
+~~~
+
+See [the verification record](RESULTS.md#gpu-verification) for the rare-event diagnostic, numerical tolerances and limitations.
 
 ## Independent replication
 

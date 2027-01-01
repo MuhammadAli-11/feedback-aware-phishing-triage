@@ -53,4 +53,4 @@ Predefine the primary contrast as updated minus frozen hits, with the paired lab
 
 ## Reporting limits
 
-The full profile is an experiment plan until its stage receipts exist. Short runs validate plumbing. No comparison here proves universal benefit, priority, field safety or workshop acceptance. Keep any public profile link out of an anonymized submission, check the venue's preprint and self-citation policy, and describe AI assistance and overlapping data accurately.
+The full profile has seven stage receipts. The GPU checks were added afterwards and are supplementary. Short runs validate plumbing. No comparison here proves universal benefit, priority, field safety or workshop acceptance. Keep any public profile link out of an anonymized submission, check the venue's preprint and self-citation policy, and describe AI assistance and overlapping data accurately.

@@ -1,0 +1,13 @@
+{
+  "device": "Tesla T4",
+  "torch": "2.7.1+cu126",
+  "cuda": "12.6",
+  "seed": 202704,
+  "trials_per_state": 131072,
+  "states": 74,
+  "bootstrap_draws": 20000,
+  "seconds_in_compute": 1.4515,
+  "policy_checks_passed": 213,
+  "maximum_absolute_error": 0.06531814915763334,
+  "payload_sha256": "c852e8c5cf8b5206b4f7f01e7e6ae432704d4d4ca817ca3b32d528125c155c0e"
+}

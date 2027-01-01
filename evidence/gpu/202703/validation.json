@@ -1,0 +1,10 @@
+{
+  "full_csv_hashes_checked": 24,
+  "gpu_rows": 222,
+  "within_seven_sample_mcse": 217,
+  "simultaneous_checks_passed": 222,
+  "largest_exact_difference": 5.684341886080802e-14,
+  "paired_comparisons": 380,
+  "score_scenarios": 322,
+  "delayed_null_checks": 10
+}
