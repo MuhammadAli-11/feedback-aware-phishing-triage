@@ -1,6 +1,6 @@
-# Completed experiments and limitations
+# Completed experiments and scope
 
-These are controlled calculations and exploratory replays. Full repeated-queue trajectories, the score sensitivity sweep and the 2,000-replicate uncertainty study have not yet been run. Do not infer practical effectiveness from the optimization results.
+All seven CPU stages and both GPU checks are complete. The evidence includes 512 trajectories per simulated condition, 322 score settings and 2,000 resamples for each uncertainty analysis. The controlled examples and offline replays do not establish effectiveness in a live queue.
 
 ## Which constraints matter?
 
@@ -94,4 +94,4 @@ Both runs were inside this bound for 222 of 222 comparisons. This is a per-run s
 
 ## Scope
 
-All planned computational stages are complete. The favorable synthetic result and the measured near-null outcomes answer different questions. No current-margin guarantee can be assumed in a real queue. A fresh, campaign-separated phishing evaluation with independently adjudicated outcomes and measured analyst latency would be necessary to support a deployment claim.
+All planned computational stages are complete. The favorable synthetic result and the measured near-null outcomes answer different questions. No current-margin guarantee can be assumed in a real queue. Future work will test independent operational queues across campaigns, with separate adjudication and measured analyst latency.
