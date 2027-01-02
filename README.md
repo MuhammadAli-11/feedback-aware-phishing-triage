@@ -1,12 +1,16 @@
-# When do early reviews improve phishing triage?
+# When Do Early Reviews Help Phishing Triage?
 
-**Cybersecurity research · Analyst feedback · Work in progress**
+*The Value of Feedback in a Finite Queue*
+
+**Syed Muhammad Ali Shah** — MSc, Coventry University
+
+[**Read the preprint (PDF)**](preprints/When-Do-Early-Reviews-Help-Phishing-Triage.pdf) · [BibTeX](preprints/citation.bib) · 2 January 2027
 
 A security team has 500 review slots. If it uses the first ten on messages flagged by both detectors, when should those labels change the other 490 decisions?
 
-This project connects a finite-population decision problem to an offline replay of released detector predictions. The analysis asks what can be achieved with known margins and what happens when only historical estimates are available.
+We compare two policies that review the same messages first. Only one sees the early labels. This isolates what the feedback changes. In one transfer test with 200 slots, the update moved 64 slots to a group containing just six positives in 88.4% of simulated audits. Compared with keeping the original ranking, the update cost 20.91 expected detections per queue.
 
-## Findings so far
+## Findings
 
 ![Worst-case expected loss under five feedback schedules](evidence/overview.png)
 
@@ -14,7 +18,7 @@ This project connects a finite-population decision problem to an offline replay 
 * In a larger controlled example, the worst expected shortfall is **14.90** positives with a fixed allocation, **2.40** if the initial batch size can be randomized, and **2.29** with sequential decisions capped at ten observations. All use 500 slots. The sequential rule needs faster feedback.
 * In the released phishing benchmark, the historical update changed the remaining allocation in **under 1%** of audits in all four conditions. Average yield declined slightly in each condition. A separate transfer case shows how stale rates in an unreviewed group can hurt even when actions change often.
 
-See [preliminary results and caveats](RESULTS.md), [experiment design](PROTOCOL.md), [data sources](SOURCES.md) and [theory](THEORY.md). All seven experiment stages and two GPU verification runs are complete. The evidence is exploratory. This is a research prototype with no live email access.
+See [results and scope](RESULTS.md), [experiment design](PROTOCOL.md), [data sources](SOURCES.md) and [theory](THEORY.md). All seven experiment stages and two GPU verification runs are complete. The evidence is exploratory. This is a research prototype with no live email access.
 
 ## Repeated-queue experiment
 
@@ -36,7 +40,7 @@ The synthetic profile checks the moment criterion, randomized audit size, sequen
 
 ## Rebuild the optional empirical inputs
 
-The public code release omits individual-level arrays, message bodies and draft manuscripts. To reproduce the empirical stages, use the [companion fixed-quota study](https://github.com/MuhammadAli-11/phishing-detector-fusion) and the pinned sources in [the attribution notes](SOURCES.md). First rebuild the companion study from its source files. From this directory run the following, adjusting the two paths to that local checkout.
+The public code release omits individual-level arrays, message bodies and private review files. To reproduce the empirical stages, use the [companion fixed-quota study](https://github.com/MuhammadAli-11/phishing-detector-fusion) and the pinned sources in [the attribution notes](SOURCES.md). First rebuild the companion study from its source files. From this directory run the following, adjusting the two paths to that local checkout.
 
 ~~~bash
 python make_counts.py ../phishing-detector-fusion/data
@@ -87,4 +91,6 @@ Use cal for the historical partition and test for the later cohort. Freeze the m
 python run.py --stage scores --fresh local.csv --profile full --out runs/new_cohort
 ~~~
 
-Research in progress by Syed Muhammad Ali Shah. AI tools assisted with literature screening, mathematical development, implementation, checks and analysis. The arguments and interpretation remain subject to independent author review. No acceptance or deployment is claimed.
+## Research status
+
+This is a research preprint. The paper describes the use of AI tools in the research and writing. The [companion study](https://github.com/MuhammadAli-11/phishing-detector-fusion) uses some of the same predictions to study fixed rankings. This study tests how early feedback changes later decisions. The experiments use released predictions and simulated queues.
